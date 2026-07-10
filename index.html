@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¿Cuál es el papel del sujeto en la investigación? | Blog Académico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --paper:      #f7f3ee;
+      --paper-dark: #ede8e1;
+      --ink:        #1a1410;
+      --accent:     #2c5f6e;
+      --accent-warm:#b5411a;
+      --accent-3:   #3d7a5c;
+      --rule:       #d0c8bc;
+      --muted:      #6b5f52;
+      --white:      #ffffff;
+
+      --ff-display: 'Syne', sans-serif;
+      --ff-serif:   'Instrument Serif', Georgia, serif;
+      --ff-body:    'Inter', system-ui, sans-serif;
+
+      --max-w: 800px;
+      --pad:   clamp(1.25rem, 5vw, 3rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--ff-body);
+      font-size: clamp(1rem, 1.9vw, 1.08rem);
+      line-height: 1.82;
+      font-weight: 600;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--accent);
+      padding: clamp(3.5rem, 9vw, 6.5rem) var(--pad) clamp(3rem, 7vw, 5rem);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Arco decorativo — signature element */
+    .hero::after {
+      content: '';
+      position: absolute;
+      right: -120px;
+      top: -120px;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      border: 80px solid rgba(255,255,255,0.06);
+      pointer-events: none;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      right: 60px;
+      bottom: -80px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 40px solid rgba(255,255,255,0.04);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: rgba(255,255,255,0.85);
+      font-family: var(--ff-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 0.35em 1em;
+      border-radius: 99px;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero h1 {
+      font-family: var(--ff-display);
+      font-size: clamp(2.4rem, 6.5vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      max-width: 680px;
+    }
+
+    .hero h1 em {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: rgba(255,255,255,0.75);
+    }
+
+    .hero-sub {
+      font-family: var(--ff-body);
+      font-size: clamp(0.95rem, 1.9vw, 1.1rem);
+      font-weight: 400;
+      color: rgba(255,255,255,0.7);
+      max-width: 540px;
+      margin-bottom: 2.5rem;
+      line-height: 1.65;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 2rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── STICKY NAV ── */
+    .toc {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247,243,238,0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--rule);
+      padding: 0.65rem var(--pad);
+    }
+    .toc-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem 1.5rem;
+    }
+    .toc-label {
+      font-family: var(--ff-body);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .toc a {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .toc a:hover { color: var(--accent); }
+
+    /* ── MAIN ── */
+    .main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: clamp(2.5rem, 7vw, 5rem) var(--pad);
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+      margin-bottom: clamp(3rem, 7vw, 5rem);
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .section.visible { opacity: 1; transform: translateY(0); }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--ff-body);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    .section-tag::after {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    /* h2 — tipografía Syne bien gorda */
+    .section h2 {
+      font-family: var(--ff-display);
+      font-size: clamp(1.65rem, 3.8vw, 2.4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── PÁRRAFOS ── */
+    p {
+      font-family: var(--ff-body);
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      color: var(--ink);
+    }
+
+    .hl { color: var(--accent); }
+    .hl-warm { color: var(--accent-warm); }
+
+    /* ── IMÁGENES ── */
+    .img-block {
+      margin: 2.25rem 0;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 4px 32px rgba(44,95,110,0.10);
+      border: 1px solid var(--rule);
+    }
+    .img-block img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .img-block:hover img { transform: scale(1.03); }
+    .img-caption {
+      background: var(--paper-dark);
+      padding: 0.65rem 1.25rem;
+      font-family: var(--ff-body);
+      font-size: 0.73rem;
+      font-weight: 500;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-top: 1px solid var(--rule);
+    }
+    .img-caption::before {
+      content: '';
+      display: inline-block;
+      width: 14px;
+      height: 2px;
+      background: var(--accent);
+      flex-shrink: 0;
+      border-radius: 2px;
+    }
+
+    /* ── PULLQUOTE ── */
+    .pullquote {
+      margin: 2.5rem 0;
+      padding: 1.75rem 2rem 1.75rem 1.75rem;
+      background: var(--white);
+      border-left: 4px solid var(--accent-warm);
+      border-radius: 0 16px 16px 0;
+      box-shadow: 0 2px 20px rgba(181,65,26,0.07);
+    }
+    .pullquote p {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.4vw, 1.3rem);
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--ink);
+      margin-bottom: 0.65rem;
+    }
+    .pullquote cite {
+      display: block;
+      font-family: var(--ff-body);
+      font-size: 0.73rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-style: normal;
+    }
+
+    /* ── INFOBOX ── */
+    .infobox {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--accent-3);
+      border-radius: 0 0 14px 14px;
+      padding: 1.25rem 1.5rem;
+      margin: 2rem 0;
+      box-shadow: 0 2px 16px rgba(61,122,92,0.06);
+    }
+    .infobox-label {
+      font-family: var(--ff-body);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-3);
+      margin-bottom: 0.55rem;
+    }
+    .infobox p {
+      font-size: 0.91rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 3rem 0;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+    .divider span { color: var(--rule); font-size: 1rem; }
+
+    /* ── REFERENCIAS ── */
+    .refs {
+      background: var(--paper-dark);
+      border-top: 2px solid var(--accent);
+      padding: clamp(2.5rem, 6vw, 4rem) var(--pad);
+    }
+    .refs-inner { max-width: var(--max-w); margin: 0 auto; }
+    .refs-inner h2 {
+      font-family: var(--ff-display);
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+    .ref-list { list-style: none; }
+    .ref-list li {
+      padding: 0.85rem 0 0.85rem 1.5rem;
+      text-indent: -1.5rem;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--ff-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .ref-list li:last-child { border-bottom: none; }
+    .ref-list em { color: var(--ink); font-style: italic; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.4);
+      font-family: var(--ff-body);
+      font-size: 0.73rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-align: center;
+      padding: 2rem var(--pad);
+    }
+    footer strong { color: rgba(255,255,255,0.75); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .section { opacity: 1; transform: none; transition: none; }
+      .img-block:hover img { transform: none; }
+    }
+    @media (max-width: 600px) {
+      .toc-inner { gap: 0.35rem 1rem; }
+      .hero h1 { font-size: 2.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <span class="hero-pill">Actividad 2 · Unidad de Aprendizaje I</span>
+    <h1>¿Cuál es el papel del <em>sujeto</em> en la investigación?</h1>
+    <p class="hero-sub">
+      El sujeto no es un punto de partida neutral: es un lugar epistémico, cultural e histórico desde donde se construye —y se cuestiona— el conocimiento.
+    </p>
+    <div class="hero-meta">
+      <span>Antropología Social y Cultural · PCDV</span>
+      <span>Docente: Daniel Hernández</span>
+      <span>Julio, 2026</span>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="toc">
+  <div class="toc-inner">
+    <span class="toc-label">Índice</span>
+    <a href="#introduccion">Introducción</a>
+    <a href="#sujeto-ciencias">Sujeto y ciencias sociales</a>
+    <a href="#otredad">La otredad</a>
+    <a href="#descentrar">Descentrar la antropología</a>
+    <a href="#epistemologia">Epistemología</a>
+    <a href="#conclusion">Conclusión</a>
+    <a href="#referencias">Referencias</a>
+  </div>
+</nav>
+
+<!-- CUERPO -->
+<main class="main">
+
+  <!-- INTRODUCCIÓN -->
+  <section class="section" id="introduccion">
+    <span class="section-tag">Introducción</span>
+    <h2>Un lugar desde donde mirar</h2>
+
+    <p>Cuando preguntamos <span class="hl">¿cuál es el papel del sujeto en la investigación?</span>, la respuesta más inmediata —y más insuficiente— sería decir que el sujeto es quien investiga. Pero esa respuesta apenas roza la superficie de un problema que ha ocupado a la antropología social y cultural desde sus orígenes: ¿quién es el que conoce?, ¿desde dónde conoce?, ¿qué relaciones de poder atraviesan ese acto de conocer? Y, sobre todo, ¿puede el sujeto investigador separarse radicalmente del sujeto investigado, o ambos están entretejidos en una misma trama histórica y cultural?</p>
+
+    <p>Este ensayo propone que el sujeto en la investigación —tanto el que investiga como el que es investigado— no ocupa una posición neutral ni universal. Su lugar es siempre situado: está marcado por coordenadas culturales, por herencias históricas, por relaciones de otredad y por estructuras epistémicas que determinan qué cuenta como conocimiento válido y qué queda fuera de ese umbral. Para desarrollar esta tesis, recurrimos a tres fuentes fundamentales: Roger Bartra (2001) y su análisis del mito del hombre salvaje; Arsenio Dacosta (2017), quien examina cómo Bartra reconceptualiza la construcción del otro; y Michel Agier (2012), quien propone que el sujeto puede ser la llave para descentrar y renovar la antropología como disciplina.</p>
+
+    <div class="img-block">
+      <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=900&q=80" alt="Investigadora tomando notas — trabajo de campo académico" />
+      <div class="img-caption">El trabajo de campo es siempre un encuentro entre sujetos con posiciones, historias y marcos culturales distintos. Imagen: Unsplash (uso libre).</div>
+    </div>
+
+    <div class="pullquote">
+      <p>"Antes de ser descubierto, el salvaje tuvo que ser inventado."</p>
+      <cite>Giuseppe Cocchiara, citado en Bartra (1996a: 23), según Dacosta (2017, p. 111)</cite>
+    </div>
+
+    <p>Esta frase condensa algo más que una curiosidad histórica: revela el mecanismo profundo mediante el cual la investigación no <span class="hl">encuentra</span> sus sujetos, sino que los <span class="hl">produce</span>. Comprender eso es comprender el papel del sujeto en la investigación.</p>
+  </section>
+
+  <div class="divider"><span>✦</span></div>
+
+  <!-- SECCIÓN I -->
+  <section class="section" id="sujeto-ciencias">
+    <span class="section-tag">Sección I</span>
+    <h2>El sujeto en las ciencias sociales: entre la persona, el individuo y algo más</h2>
+
+    <p>La historia de las ciencias sociales ha estado atravesada por tensiones constantes sobre cómo conceptualizar a los seres humanos en los procesos de conocimiento. Durante mucho tiempo, la figura dominante fue la del <span class="hl">individuo</span>: una entidad autónoma, racional, separable de su contexto. En otro plano, la antropología trabajó con la noción de <span class="hl">persona</span>: un ser constituido relacionalmente, por sus roles, sus vínculos y las normas de su comunidad.</p>
+
+    <p>Sin embargo, Michel Agier (2012) propone que ninguna de estas dos categorías captura del todo lo que importa para la investigación antropológica contemporánea. El concepto de <span class="hl">sujeto</span> puede encontrar su lugar en la antropología como un tercer concepto que permite trascender los diversos sentidos atribuidos a las nociones de persona e individuo, sin por ello eliminarlos (p. 9). La pregunta es: ¿qué añade el sujeto que las otras categorías no pueden ofrecer?</p>
+
+    <div class="infobox">
+      <p class="infobox-label">Concepto clave — Sujeto según Agier (2012)</p>
+      <p>El sujeto emerge en el momento en que hay una brecha entre lo que se espera de un actor social y lo que este efectivamente hace. No es una propiedad fija del individuo, sino un <em>acontecimiento</em> que ocurre en situaciones concretas de vida social.</p>
+    </div>
+
+    <p>La respuesta tiene que ver con la agencia y la capacidad de transformación. El sujeto es alguien que emerge en la tensión entre lo que el sistema espera de él y lo que realmente hace, dice y decide. Agier (2012) ilustra esto con su investigación sobre refugiados en Guinea: lo que distingue al sujeto no es su conformidad con el rol que le asigna la institución humanitaria, sino su capacidad de desacuerdo, de ruptura, de negativa. "Es en este accionar donde puede observarse y describirse realmente al sujeto" (Agier, 2012, p. 21).</p>
+
+    <p>Esta concepción tiene implicaciones directas para la investigación. Si el sujeto es algo que <em>sucede</em> más que algo que <em>es</em>, entonces la tarea del investigador no puede ser solo describir estructuras o medir comportamientos. La investigación debe estar atenta a los momentos de ruptura y creación: a los instantes en que alguien deja de ser simplemente un representante de una categoría y se convierte en un actor que produce sentido propio.</p>
+  </section>
+
+  <div class="divider"><span>✦</span></div>
+
+  <!-- SECCIÓN II -->
+  <section class="section" id="otredad">
+    <span class="section-tag">Sección II</span>
+    <h2>La otredad como espejo: construir al otro para definirse a uno mismo</h2>
+
+    <p>Para entender el papel del sujeto en la investigación, es indispensable entender cómo las ciencias sociales —y la cultura occidental en general— han construido históricamente la figura del <span class="hl-warm">otro</span>. El sujeto que investiga nunca llega con una mirada en blanco: llega cargando categorías, mitos e imágenes del mundo que conforman lo que puede y no puede ver.</p>
+
+    <div class="img-block">
+      <img src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?w=900&q=80" alt="Reflejo en espejo — metáfora de la otredad e identidad" />
+      <div class="img-caption">La otredad funciona como un espejo: la cultura construye al "otro" para definirse a sí misma. Imagen: Unsplash (uso libre).</div>
+    </div>
+
+    <p>Roger Bartra (2001) dedicó una parte central de su obra a rastrear uno de los mitos más persistentes de la cultura occidental: el del <span class="hl-warm">hombre salvaje</span>. Su tesis, que Dacosta (2017) analiza con profundidad, es que ese salvaje no es la imagen de ningún pueblo concreto. Es, en cambio, una producción interna de la propia cultura occidental: una figura que Occidente necesitó inventar para poder definir sus propios límites, su propia identidad, su propia idea de civilización (Dacosta, 2017, p. 108).</p>
+
+    <p>El mecanismo que describe Bartra es perturbadoramente sencillo: primero se define el motivo —el salvaje, el bárbaro, el primitivo—, y luego se aplica ese motivo a los otros que se van encontrando. La otredad, entonces, no es un descubrimiento sino una proyección. Como sintetiza Dacosta (2017): la conciencia del yo no puede aparecer sin las redes que construyen la otredad (p. 113).</p>
+
+    <div class="pullquote">
+      <p>"El Yo y el Otro son inseparables."</p>
+      <cite>Bartra (1996a: 250), citado en Dacosta (2017, p. 115)</cite>
+    </div>
+
+    <p>Esta inseparabilidad tiene consecuencias metodológicas profundas. Si el investigador construye a su sujeto de estudio a partir de categorías que ya traen incorporada una jerarquía —lo civilizado frente a lo salvaje, lo moderno frente a lo tradicional—, entonces la investigación no está simplemente describiendo una realidad: está reproduciéndola y legitimándola.</p>
+
+    <div class="infobox">
+      <p class="infobox-label">Para reflexionar — La otredad en contexto latinoamericano</p>
+      <p>La crítica de Bartra cobra especial relevancia donde las categorías de la investigación social han sido importadas desde centros académicos del norte global. La pregunta no es retórica: es el corazón del debate sobre epistemologías del sur y la descolonización del conocimiento.</p>
+    </div>
+  </section>
+
+  <div class="divider"><span>✦</span></div>
+
+  <!-- SECCIÓN III -->
+  <section class="section" id="descentrar">
+    <span class="section-tag">Sección III</span>
+    <h2>Descentrar la antropología: el sujeto como acontecimiento en el campo</h2>
+
+    <p>Una de las contribuciones más sugerentes de Michel Agier (2012) es proponer que el concepto de sujeto puede <span class="hl">descentrar</span> la antropología: moverla desde su obsesión histórica con la identidad, la cultura y la diferencia hacia algo más vivo y menos fijo. La figura del sujeto permite ultrapasar las problemáticas de la identidad que ocupara a la antropología desde sus orígenes (Agier, 2012, p. 9).</p>
+
+    <p>Descentrar la antropología significa dejar de preguntar únicamente qué son estos grupos y comenzar a preguntar qué hacen estos sujetos en situaciones concretas, cuándo y cómo actúan como sujetos, qué produce esa actuación en términos de conocimiento y de mundo. Es un giro que desplaza el peso desde la estructura hacia el acontecimiento, desde la identidad hacia la experiencia.</p>
+
+    <div class="pullquote">
+      <p>"Consideramos que es en el accionar donde puede observarse y describirse realmente al sujeto."</p>
+      <cite>Agier (2012, p. 21)</cite>
+    </div>
+
+    <p>Este desplazamiento también interpela al investigador como sujeto. Agier (2012) señala que el campo no es un espacio neutro de observación, sino un espacio de encuentro entre sujetos con posiciones, con historias, con expectativas (p. 21). El investigador que entra al campo no se vuelve invisible: su presencia modifica lo que observa, sus preguntas organizan las respuestas que recibe, su marco teórico determina qué cuenta como dato relevante.</p>
+
+    <p>Hay aquí una conexión profunda con lo que Bartra desarrolló al analizar el mito del salvaje. El investigador que llega al campo cargando las categorías de su cultura —aunque crea que opera con neutralidad científica— está reproduciendo, en cierta medida, el mismo mecanismo que describió Bartra: primero proyecta sus categorías sobre el otro, luego "descubre" en ese otro lo que sus categorías le permiten ver. La diferencia con el viajero colonial no es que el investigador contemporáneo esté libre de ese mecanismo, sino que tiene las herramientas —si las usa— para interrogarlo críticamente.</p>
+  </section>
+
+  <div class="divider"><span>✦</span></div>
+
+  <!-- SECCIÓN IV -->
+  <section class="section" id="epistemologia">
+    <span class="section-tag">Sección IV</span>
+    <h2>La dimensión epistemológica: ¿desde dónde se conoce?</h2>
+
+    <div class="img-block">
+      <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=900&q=80" alt="Libros y conocimiento — epistemología académica" />
+      <div class="img-caption">La epistemología pregunta no solo si el conocimiento es válido, sino desde qué lugar y bajo qué condiciones fue producido. Imagen: Unsplash (uso libre).</div>
+    </div>
+
+    <p>Todo lo anterior converge en una pregunta epistemológica fundamental: <span class="hl">¿desde dónde se produce el conocimiento en las ciencias sociales?</span> Esta pregunta no es una abstracción filosófica; es una pregunta práctica, con consecuencias metodológicas, éticas y políticas.</p>
+
+    <p>Dacosta (2017) recoge una de las implicaciones más perturbadoras de la obra de Bartra para la epistemología: la construcción de un arquetipo de alteridad no tiene necesariamente que articularse sobre el conocimiento real de un grupo humano distinto del propio (p. 113). Las categorías pueden preceder a la experiencia, y la experiencia puede quedar atrapada en ellas. Esto no es una crítica al conocimiento en sí mismo; es una llamada a la <span class="hl">vigilancia epistémica</span>.</p>
+
+    <div class="infobox">
+      <p class="infobox-label">La pregunta epistemológica orientada a los sentidos</p>
+      <p>La epistemología no solo pregunta por la validez del conocimiento, sino por sus condiciones de producción: ¿quién puede conocer?, ¿a quién se le reconoce autoridad epistémica?, ¿qué formas de saber quedan excluidas del campo de lo legítimo? Estas preguntas son inseparables de las relaciones de poder que atraviesan toda sociedad.</p>
+    </div>
+
+    <p>Agier (2012) propone que la salida a este callejón no es el relativismo absoluto, sino una antropología que se sitúa conscientemente en el campo de lo relacional y lo situado. El sujeto investigador debe saber que su conocimiento es siempre parcial, siempre posicionado, siempre producido desde algún lugar. Eso no lo hace menos riguroso; lo hace más honesto.</p>
+
+    <p>La posicionalidad del sujeto —su historia cultural, su pertenencia social, su contexto geográfico— no es un obstáculo que deba eliminarse para producir conocimiento objetivo. Es, al contrario, el punto de partida desde el cual ese conocimiento se construye. La tarea no es fingir una neutralidad imposible, sino trabajar con y desde esa posicionalidad de manera reflexiva, consciente de sus posibilidades y sus límites.</p>
+  </section>
+
+  <div class="divider"><span>✦</span></div>
+
+  <!-- CONCLUSIÓN -->
+  <section class="section" id="conclusion">
+    <span class="section-tag">Conclusión</span>
+    <h2>El sujeto como pregunta permanente</h2>
+
+    <p>¿Cuál es el papel del sujeto en la investigación? La respuesta que hemos construido a lo largo de este ensayo es que el sujeto —tanto el que investiga como el que es investigado— no ocupa una posición externa al conocimiento: es su condición de posibilidad y, al mismo tiempo, su principal zona de tensión.</p>
+
+    <p>El recorrido por las tres fuentes bibliográficas permite articular esa respuesta en tres planos complementarios. En el plano teórico-conceptual, Agier (2012) mostró que el sujeto es una figura que supera las categorías de persona e individuo, y que solo emerge plenamente en los momentos de ruptura y agencia situados. En el plano histórico-cultural, Bartra (2001) y Dacosta (2017) revelaron que la forma en que una cultura construye al otro responde a mecanismos de proyección, de legitimación y de poder que preceden a cualquier encuentro empírico. Y en el plano epistemológico, los tres autores convergen en señalar que el sujeto investigador tampoco es neutral: su lugar de enunciación determina qué puede ver y qué permanece invisible.</p>
+
+    <div class="pullquote">
+      <p>El sujeto no es el punto de llegada de la investigación social: es la pregunta que debe acompañarla desde el principio, interrogando permanentemente quién conoce, desde dónde conoce y a quién le sirve ese conocimiento.</p>
+      <cite>Postura propia, en diálogo con Agier (2012), Bartra (2001) y Dacosta (2017)</cite>
+    </div>
+
+    <p>En un momento histórico en que las ciencias sociales latinoamericanas buscan con creciente urgencia marcos propios, situados y descolonizados, la pregunta por el sujeto no es un ejercicio académico más: es una apuesta política y epistémica por un conocimiento que incluya, que reconozca y que no reproduzca involuntariamente las jerarquías que dice querer transformar.</p>
+  </section>
+
+</main>
+
+<!-- REFERENCIAS -->
+<section class="refs" id="referencias">
+  <div class="refs-inner">
+    <h2>Referencias</h2>
+    <ul class="ref-list">
+      <li>Agier, M. (2012). Pensar el sujeto, descentrar la antropología. <em>Cuadernos de Antropología Social</em>, (35), 9–27. https://doi.org/10.34096/cas.i35.1360</li>
+      <li>Bartra, R. (2001). El mito del salvaje. <em>Ciencias</em>, (60–61), 88–96. Universidad Nacional Autónoma de México.</li>
+      <li>Dacosta, A. (2017). Lo salvaje en nosotros: La reconceptualización de la otredad en la obra de Roger Bartra. <em>Alteridades</em>, <em>27</em>(54), 107–117. https://www.scielo.org.mx/scielo.php?script=sci_arttext&pid=S0188-70172017000200107</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p>Actividad 2 · <strong>Antropología Social y Cultural</strong> · Unidad de Aprendizaje I · 2026</p>
+  <p style="margin-top:0.4rem;">Producto narrativo digital elaborado con fines académicos. Imágenes: Unsplash, dominio de uso libre.</p>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.section').forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
